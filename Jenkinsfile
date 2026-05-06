@@ -37,15 +37,23 @@ pipeline {
             }
         }
 
+        stage('Stop Old Containers') {
+            steps {
+                echo 'Stopping old containers to free memory...'
+                sh 'docker compose down --remove-orphans || true'
+            }
+        }
+
         stage('Build Images') {
             steps {
-                sh 'docker compose build'
+                echo 'Building Docker images...'
+                sh 'docker compose build --progress=plain'
             }
         }
 
         stage('Deploy App') {
             steps {
-                sh 'docker compose down --remove-orphans'
+                echo 'Starting containers...'
                 sh 'docker compose up -d'
             }
         }
@@ -58,7 +66,7 @@ pipeline {
 
         stage('Smoke Test API') {
             steps {
-                sh 'sleep 5'
+                sh 'sleep 10'
                 sh 'curl -f http://localhost:8081/api/notes'
             }
         }
