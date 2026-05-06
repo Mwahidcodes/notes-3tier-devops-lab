@@ -1,0 +1,14 @@
+{
+  "name": "notes-backend",
+  "version": "1.0.0",
+  "description": "Simple Notes API for 3-tier DevOps lab",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "pg": "^8.11.5"
+  }
+}
